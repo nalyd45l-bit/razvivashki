@@ -5,34 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f6f8ff">
-<title>Вход в админ-панель — Развивашки</title>
+<title>Админ-панель — Развивашки</title>
 <style>
-:root{--ink:#243047;--muted:#65718a;--blue:#2878d0;--line:#e7ebf3}
+:root{--ink:#243047;--muted:#65718a;--blue:#2878d0;--blue2:#1d5fae;--line:#e7ebf3}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:#f6f8ff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-.card{width:min(100%,460px);padding:clamp(24px,6vw,42px);border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 18px 55px rgba(37,57,91,.09)}
-h1{margin:0 0 8px;font-size:28px}
-p{margin:0 0 22px;color:var(--muted);line-height:1.5}
-label{display:block;margin:0 0 8px;font-size:14px;font-weight:700}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f6f8ff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.card{width:min(100%,620px);padding:clamp(24px,6vw,42px);border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 18px 55px rgba(37,57,91,.09)}
+h1{margin:0 0 8px;font-size:clamp(26px,6vw,34px)}
+p{color:var(--muted);line-height:1.55}
+label{display:block;margin:20px 0 8px;font-size:14px;font-weight:700}
 input{width:100%;height:54px;padding:0 15px;border:1px solid #dce3ef;border-radius:12px;font:inherit;font-size:20px;letter-spacing:.25em}
 input:focus{outline:3px solid #cfe4ff;border-color:var(--blue)}
-button{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-weight:800;cursor:pointer}
-button:hover{background:#1d5fae}
+button,.primary{display:flex;width:100%;min-height:54px;align-items:center;justify-content:center;margin-top:14px;padding:13px 18px;border:0;border-radius:13px;background:var(--blue);color:#fff;text-decoration:none;text-align:center;font:inherit;font-weight:800;cursor:pointer}
+button:hover,.primary:hover{background:var(--blue2)}
+.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:18px;padding:10px 14px;border:1px solid var(--line);border-radius:11px;color:var(--muted);text-decoration:none;font-weight:600}
 .error{min-height:22px;margin-top:10px;color:#c0392b;font-size:14px}
-.back{display:inline-block;margin-top:18px;color:var(--muted);font-size:14px;text-decoration:none}
-.back:hover{color:var(--blue)}
-.panel{width:min(1200px,100%);align-self:start}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-.panel h1{margin:0}
-.panel p{margin:6px 0 0}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.action{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;border-radius:11px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700}
-.action.secondary{background:#eaf2fc;color:#245a91}
-.note{padding:14px 16px;margin:14px 0;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--muted);line-height:1.5}
-.frame{overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:0 12px 36px rgba(37,57,91,.07)}
-iframe{display:block;width:100%;height:78vh;min-height:560px;border:0;background:#fff}
+.note{margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:#f8faff;color:var(--muted);line-height:1.55}
 .hidden{display:none!important}
-@media(max-width:600px){body{padding:14px}.panel-head{align-items:flex-start}iframe{height:74vh;min-height:520px}}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logout{width:auto;min-height:42px;margin:0;padding:9px 14px;background:#eaf2fc;color:#245a91}
+.logout:hover{background:#dcecff}
+@media(max-width:480px){body{padding:12px}.card{padding:23px 19px}}
 </style>
 </head>
 <body>
@@ -45,29 +38,22 @@ iframe{display:block;width:100%;height:78vh;min-height:560px;border:0;background
     <button type="submit">Войти</button>
     <div class="error" id="error" role="alert" aria-live="polite"></div>
   </form>
-  <a class="back" href="../">← Вернуться на сайт</a>
+  <a class="secondary" href="../">← Вернуться на сайт</a>
 </section>
-<main class="panel hidden" id="dashboard">
-  <div class="panel-head">
+<main class="card hidden" id="dashboard">
+  <div class="topline">
     <div>
       <h1>Статистика сайта</h1>
       <p>Развивашки на липучках · GoatCounter</p>
     </div>
-    <div class="actions">
-      <a class="action secondary" href="../">На сайт</a>
-      <button class="action" id="logout" type="button" style="width:auto;margin:0">Выйти</button>
-    </div>
+    <button class="logout" id="logout" type="button">Выйти</button>
   </div>
   <div class="note">
-    Событие <b>download-pdf</b> показывает нажатия на кнопку скачивания PDF. В GoatCounter также доступны просмотры страниц и статистика по системам и устройствам.
-    Если встроенная статистика не отображается, откройте её отдельной кнопкой ниже.
+    Здесь учитываются посещения сайта и событие <b>download-pdf</b> — нажатия на кнопку скачивания PDF. В GoatCounter можно посмотреть динамику по датам и статистику по устройствам.
   </div>
-  <div class="actions" style="margin:14px 0">
-    <a class="action" href="https://diman75.goatcounter.com/" target="_blank" rel="noopener">Открыть статистику GoatCounter</a>
-  </div>
-  <div class="frame">
-    <iframe id="stats" title="Статистика GoatCounter" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  </div>
+  <a class="primary" href="https://diman75.goatcounter.com/" target="_blank" rel="noopener">Открыть статистику GoatCounter ↗</a>
+  <p>Статистика откроется в отдельной вкладке браузера. Если GoatCounter попросит войти, используйте свой аккаунт GoatCounter.</p>
+  <a class="secondary" href="../">← Вернуться на сайт</a>
 </main>
 <script>
 (function(){
@@ -77,17 +63,12 @@ iframe{display:block;width:100%;height:78vh;min-height:560px;border:0;background
   const form = document.getElementById("login-form");
   const password = document.getElementById("password");
   const error = document.getElementById("error");
-  const frame = document.getElementById("stats");
-  function unlock(){
-    login.classList.add("hidden");
-    dashboard.classList.remove("hidden");
-    if (!frame.src) frame.src = "https://diman75.goatcounter.com/";
-  }
   form.addEventListener("submit", function(event){
     event.preventDefault();
     if (password.value.trim() === ACCESS_CODE) {
       error.textContent = "";
-      unlock();
+      login.classList.add("hidden");
+      dashboard.classList.remove("hidden");
     } else {
       error.textContent = "Неверный пароль. Попробуйте ещё раз.";
       password.value = "";
@@ -95,7 +76,6 @@ iframe{display:block;width:100%;height:78vh;min-height:560px;border:0;background
     }
   });
   document.getElementById("logout").addEventListener("click", function(){
-    frame.src = "about:blank";
     dashboard.classList.add("hidden");
     login.classList.remove("hidden");
     password.value = "";
