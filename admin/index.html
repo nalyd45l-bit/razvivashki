@@ -5,82 +5,280 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f6f8ff">
-<title>Админ-панель — Развивашки</title>
+<title>Статистика — Развивашки</title>
 <style>
-:root{--ink:#243047;--muted:#65718a;--blue:#2878d0;--blue2:#1d5fae;--line:#e7ebf3}
+:root{--ink:#243047;--muted:#65718a;--blue:#2878d0;--blue2:#1d5fae;--line:#e7ebf3;--green:#24976c;--orange:#eea52b}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f6f8ff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-.card{width:min(100%,620px);padding:clamp(24px,6vw,42px);border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 18px 55px rgba(37,57,91,.09)}
-h1{margin:0 0 8px;font-size:clamp(26px,6vw,34px)}
+body{margin:0;padding:22px 14px 44px;background:#f6f8ff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{width:min(1050px,100%);margin:0 auto}
+.hidden{display:none!important}
+.panel{width:min(100%,460px);margin:8vh auto 0;padding:clamp(24px,6vw,40px);border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 18px 55px rgba(37,57,91,.09)}
+h1{margin:0;font-size:clamp(26px,5vw,36px);letter-spacing:-.03em}
 p{color:var(--muted);line-height:1.55}
 label{display:block;margin:20px 0 8px;font-size:14px;font-weight:700}
 input{width:100%;height:54px;padding:0 15px;border:1px solid #dce3ef;border-radius:12px;font:inherit;font-size:20px;letter-spacing:.25em}
 input:focus{outline:3px solid #cfe4ff;border-color:var(--blue)}
-button,.primary{display:flex;width:100%;min-height:54px;align-items:center;justify-content:center;margin-top:14px;padding:13px 18px;border:0;border-radius:13px;background:var(--blue);color:#fff;text-decoration:none;text-align:center;font:inherit;font-weight:800;cursor:pointer}
-button:hover,.primary:hover{background:var(--blue2)}
-.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:18px;padding:10px 14px;border:1px solid var(--line);border-radius:11px;color:var(--muted);text-decoration:none;font-weight:600}
+button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 16px;border:0;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;text-align:center;font:inherit;font-weight:800;cursor:pointer}
+button:hover,.button:hover{background:var(--blue2)}
+.full{width:100%;margin-top:14px}
+.secondary{background:#eaf2fc;color:#245a91}
+.secondary:hover{background:#dcecff}
 .error{min-height:22px;margin-top:10px;color:#c0392b;font-size:14px}
-.note{margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:#f8faff;color:var(--muted);line-height:1.55}
-.hidden{display:none!important}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logout{width:auto;min-height:42px;margin:0;padding:9px 14px;background:#eaf2fc;color:#245a91}
-.logout:hover{background:#dcecff}
-@media(max-width:480px){body{padding:12px}.card{padding:23px 19px}}
+.header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 20px}
+.header p{margin:5px 0 0}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.metric,.period,.section{padding:18px;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 8px 26px rgba(37,57,91,.04)}
+.metric span{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.metric strong{display:block;margin-top:9px;font-size:clamp(25px,4vw,34px);letter-spacing:-.03em}
+.metric small{display:block;margin-top:4px;color:#8992a4;font-size:12px}
+.periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.period h3{margin:0 0 13px;font-size:16px}
+.period-line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #f0f2f7;color:var(--muted);font-size:14px}
+.period-line strong{color:var(--ink)}
+.section{margin-top:12px}
+.section h2{margin:0 0 5px;font-size:19px}
+.sub{margin:0;color:var(--muted);font-size:13px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 6px;color:var(--muted);font-size:13px}
+.legend span{display:flex;align-items:center;gap:7px}
+.swatch{width:10px;height:10px;border-radius:3px;background:var(--blue)}
+.swatch.orange{background:var(--orange)}
+.chart{display:flex;align-items:flex-end;gap:6px;min-height:185px;overflow-x:auto;padding:12px 2px 0}
+.day{flex:1 0 17px;min-width:17px;height:165px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px}
+.pair{height:140px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.bar{width:7px;min-height:0;border-radius:4px 4px 0 0;background:var(--blue)}
+.bar.download{background:var(--orange)}
+.day-label{color:#8791a3;font-size:10px;white-space:nowrap}
+.devices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.device-row{padding:12px;border:1px solid #eef1f6;border-radius:12px}
+.device-top{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.device-top span{color:var(--muted)}
+.track{height:8px;margin-top:10px;border-radius:10px;background:#edf1f7;overflow:hidden}
+.fill{height:100%;border-radius:10px;background:var(--blue)}
+.note{margin:14px 0 0;padding:13px 15px;border-radius:13px;background:#fff7e6;color:#80602a;font-size:13px;line-height:1.5}
+.status{margin-top:12px;color:var(--muted);font-size:12px}
+.back{display:inline-block;margin-top:20px;color:var(--muted);text-decoration:none;font-size:14px}
+.back:hover{color:var(--blue)}
+@media(max-width:760px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){body{padding:14px 10px 32px}.periods{grid-template-columns:1fr}.devices{grid-template-columns:1fr}.metric,.period,.section{padding:15px}.actions{width:100%}.actions button,.actions a{flex:1}}
 </style>
 </head>
 <body>
-<section class="card" id="login">
+<section class="panel" id="login">
   <h1>Админ-панель</h1>
-  <p>Введите пароль, чтобы открыть статистику сайта «Развивашки».</p>
+  <p>Введите код доступа, чтобы открыть статистику сайта «Развивашки».</p>
   <form id="login-form">
-    <label for="password">Пароль</label>
-    <input id="password" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" required autofocus>
-    <button type="submit">Войти</button>
-    <div class="error" id="error" role="alert" aria-live="polite"></div>
+    <label for="code">Код доступа</label>
+    <input id="code" type="password" inputmode="numeric" autocomplete="off" maxlength="20" required autofocus>
+    <button class="full" id="login-button" type="submit">Открыть статистику</button>
+    <div class="error" id="login-error" role="alert" aria-live="polite"></div>
   </form>
-  <a class="secondary" href="../">← Вернуться на сайт</a>
+  <a class="back" href="../">← Вернуться на сайт</a>
 </section>
-<main class="card hidden" id="dashboard">
-  <div class="topline">
+
+<main id="dashboard" class="hidden">
+  <header class="header">
     <div>
       <h1>Статистика сайта</h1>
-      <p>Развивашки на липучках · GoatCounter</p>
+      <p>Развивашки на липучках · собственная аналитика</p>
     </div>
-    <button class="logout" id="logout" type="button">Выйти</button>
-  </div>
-  <div class="note">
-    Здесь учитываются посещения сайта и событие <b>download-pdf</b> — нажатия на кнопку скачивания PDF. В GoatCounter можно посмотреть динамику по датам и статистику по устройствам.
-  </div>
-  <a class="primary" href="https://diman75.goatcounter.com/" target="_blank" rel="noopener">Открыть статистику GoatCounter ↗</a>
-  <p>Статистика откроется в отдельной вкладке браузера. Если GoatCounter попросит войти, используйте свой аккаунт GoatCounter.</p>
-  <a class="secondary" href="../">← Вернуться на сайт</a>
+    <div class="actions">
+      <button class="secondary" id="refresh" type="button">Обновить</button>
+      <button id="logout" type="button">Выйти</button>
+    </div>
+  </header>
+
+  <section class="metrics">
+    <article class="metric"><span>Всего посещений</span><strong id="total-visits">0</strong><small>Открытия главной страницы</small></article>
+    <article class="metric"><span>Нажатия «Скачать PDF»</span><strong id="total-downloads">0</strong><small>События нажатия кнопки</small></article>
+    <article class="metric"><span>Уникальные сессии</span><strong id="unique-visitors">0</strong><small>Приблизительно по сессиям браузера</small></article>
+    <article class="metric"><span>Доля скачиваний</span><strong id="conversion">0%</strong><small>Нажатия от числа посещений</small></article>
+  </section>
+
+  <section class="periods">
+    <article class="period">
+      <h3>Сегодня</h3>
+      <div class="period-line"><span>Посещения</span><strong id="today-visits">0</strong></div>
+      <div class="period-line"><span>Скачивания</span><strong id="today-downloads">0</strong></div>
+    </article>
+    <article class="period">
+      <h3>Эта неделя</h3>
+      <div class="period-line"><span>Посещения</span><strong id="week-visits">0</strong></div>
+      <div class="period-line"><span>Скачивания</span><strong id="week-downloads">0</strong></div>
+    </article>
+    <article class="period">
+      <h3>Этот месяц</h3>
+      <div class="period-line"><span>Посещения</span><strong id="month-visits">0</strong></div>
+      <div class="period-line"><span>Скачивания</span><strong id="month-downloads">0</strong></div>
+    </article>
+  </section>
+
+  <section class="section">
+    <h2>Посещения и скачивания</h2>
+    <p class="sub">По дням за последние 30 дней</p>
+    <div class="legend"><span><i class="swatch"></i> Посещения</span><span><i class="swatch orange"></i> Скачивания</span></div>
+    <div class="chart" id="daily-chart" aria-label="График посещений и скачиваний"></div>
+  </section>
+
+  <section class="section">
+    <h2>Устройства посетителей</h2>
+    <p class="sub">По открытиям сайта</p>
+    <div class="devices" id="device-list"></div>
+  </section>
+
+  <div class="note">Важно: скачивание считается по нажатию на кнопку, а не по подтверждённому завершению загрузки. Новая статистика начинает накапливаться после установки этого счётчика; старые данные GoatCounter сюда не перенесены.</div>
+  <div class="status" id="updated-at">Ожидание данных…</div>
+  <a class="back" href="../">← Вернуться на сайт</a>
 </main>
+
 <script>
-(function(){
-  const ACCESS_CODE = "0612";
-  const login = document.getElementById("login");
-  const dashboard = document.getElementById("dashboard");
-  const form = document.getElementById("login-form");
-  const password = document.getElementById("password");
-  const error = document.getElementById("error");
-  form.addEventListener("submit", function(event){
+(function () {
+  const API_URL = "https://dganjjfzypcqlygtmzch.supabase.co";
+  const API_KEY = "sb_publishable_-Ej8tcRNmPily4cd4ROWKw_KQ-aPfCf";
+  let currentCode = "";
+
+  const $ = function (id) { return document.getElementById(id); };
+  const number = function (value) { return Number(value || 0).toLocaleString("ru-RU"); };
+  const deviceNames = {
+    iphone: "iPhone",
+    android: "Android",
+    tablet: "Планшеты",
+    desktop: "Компьютеры",
+    other: "Другие"
+  };
+
+  async function requestStats(code) {
+    const response = await fetch(API_URL + "/rest/v1/rpc/get_site_analytics", {
+      method: "POST",
+      headers: {
+        "apikey": API_KEY,
+        "Authorization": "Bearer " + API_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ p_code: code }),
+      cache: "no-store"
+    });
+    const data = await response.json().catch(function () { return {}; });
+    if (!response.ok) {
+      const message = (data && (data.message || data.error_description)) || "Не удалось получить статистику.";
+      throw new Error(message);
+    }
+    return data;
+  }
+
+  function renderChart(rows) {
+    const chart = $("daily-chart");
+    if (!rows || !rows.length) {
+      chart.textContent = "Пока нет данных";
+      return;
+    }
+    let max = 1;
+    rows.forEach(function (row) {
+      max = Math.max(max, Number(row.visits || 0), Number(row.downloads || 0));
+    });
+    chart.innerHTML = rows.map(function (row) {
+      const visits = Number(row.visits || 0);
+      const downloads = Number(row.downloads || 0);
+      const visitHeight = visits ? Math.max(3, visits / max * 100) : 0;
+      const downloadHeight = downloads ? Math.max(3, downloads / max * 100) : 0;
+      const label = String(row.label || "");
+      return '<div class="day" title="' + label + ': посещения ' + visits + ', скачивания ' + downloads + '">' +
+        '<div class="pair">' +
+        '<i class="bar" style="height:' + visitHeight + '%"></i>' +
+        '<i class="bar download" style="height:' + downloadHeight + '%"></i>' +
+        '</div><span class="day-label">' + label + '</span></div>';
+    }).join("");
+  }
+
+  function renderDevices(devices) {
+    const list = $("device-list");
+    const keys = ["iphone", "android", "tablet", "desktop", "other"];
+    let total = 0;
+    keys.forEach(function (key) { total += Number((devices || {})[key] || 0); });
+    list.innerHTML = keys.map(function (key) {
+      const count = Number((devices || {})[key] || 0);
+      const percent = total ? Math.round(count / total * 100) : 0;
+      return '<div class="device-row"><div class="device-top"><strong>' + deviceNames[key] +
+        '</strong><span>' + number(count) + ' · ' + percent + '%</span></div>' +
+        '<div class="track"><div class="fill" style="width:' + percent + '%"></div></div></div>';
+    }).join("");
+  }
+
+  function render(data) {
+    const totalVisits = Number(data.total_visits || 0);
+    const totalDownloads = Number(data.total_downloads || 0);
+    $("total-visits").textContent = number(totalVisits);
+    $("total-downloads").textContent = number(totalDownloads);
+    $("unique-visitors").textContent = number(data.unique_visitors);
+    $("conversion").textContent = totalVisits ? (totalDownloads / totalVisits * 100).toLocaleString("ru-RU", { maximumFractionDigits: 1 }) + "%" : "0%";
+
+    [
+      ["today-visits", "today_visits"], ["today-downloads", "today_downloads"],
+      ["week-visits", "week_visits"], ["week-downloads", "week_downloads"],
+      ["month-visits", "month_visits"], ["month-downloads", "month_downloads"]
+    ].forEach(function (pair) { $(pair[0]).textContent = number(data[pair[1]]); });
+
+    renderChart(data.daily || []);
+    renderDevices(data.devices || {});
+    const updated = data.updated_at ? new Date(data.updated_at) : new Date();
+    $("updated-at").textContent = "Обновлено: " + updated.toLocaleString("ru-RU");
+  }
+
+  async function loadStats() {
+    $("refresh").disabled = true;
+    $("refresh").textContent = "Загружаю…";
+    try {
+      const data = await requestStats(currentCode);
+      render(data);
+    } catch (error) {
+      if (/invalid code/i.test(error.message || "")) {
+        logout();
+        $("login-error").textContent = "Код не принят. Введите его ещё раз.";
+      } else {
+        $("updated-at").textContent = "Ошибка загрузки: " + error.message;
+      }
+    } finally {
+      $("refresh").disabled = false;
+      $("refresh").textContent = "Обновить";
+    }
+  }
+
+  function showDashboard() {
+    $("login").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+  }
+
+  function logout() {
+    currentCode = "";
+    $("dashboard").classList.add("hidden");
+    $("login").classList.remove("hidden");
+    $("code").value = "";
+  }
+
+  $("login-form").addEventListener("submit", async function (event) {
     event.preventDefault();
-    if (password.value.trim() === ACCESS_CODE) {
-      error.textContent = "";
-      login.classList.add("hidden");
-      dashboard.classList.remove("hidden");
-    } else {
-      error.textContent = "Неверный пароль. Попробуйте ещё раз.";
-      password.value = "";
-      password.focus();
+    currentCode = $("code").value.trim();
+    $("login-button").disabled = true;
+    $("login-button").textContent = "Проверяю…";
+    $("login-error").textContent = "";
+    try {
+      const data = await requestStats(currentCode);
+      showDashboard();
+      render(data);
+    } catch (error) {
+      currentCode = "";
+      $("login-error").textContent = /invalid code/i.test(error.message || "")
+        ? "Неверный код. Попробуйте ещё раз."
+        : "Не удалось подключиться к базе статистики. " + error.message;
+      $("code").focus();
+    } finally {
+      $("login-button").disabled = false;
+      $("login-button").textContent = "Открыть статистику";
     }
   });
-  document.getElementById("logout").addEventListener("click", function(){
-    dashboard.classList.add("hidden");
-    login.classList.remove("hidden");
-    password.value = "";
-    password.focus();
-  });
+
+  $("refresh").addEventListener("click", loadStats);
+  $("logout").addEventListener("click", logout);
 })();
 </script>
 </body>
