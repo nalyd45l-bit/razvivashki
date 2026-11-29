@@ -1,194 +1,72 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f5f7fc">
-<title>Статистика — Развивашки</title>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f6f8ff">
+<title>Админ-панель — Развивашки</title>
 <style>
-:root{--ink:#243047;--muted:#6d7890;--blue:#2878d0;--line:#e6ebf3;--bg:#f5f7fc}
-*{box-sizing:border-box}
-body{margin:0;padding:20px 14px 40px;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-main{width:min(1040px,100%);margin:0 auto}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 32px rgba(37,57,91,.06)}
-.login{max-width:430px;margin:9vh auto 0;padding:28px}
-h1{font-size:clamp(25px,5vw,34px);margin:0 0 7px}
-h2{font-size:18px;margin:0 0 16px}
-p{color:var(--muted);line-height:1.5}
-label{display:block;font-weight:700;font-size:14px;margin:20px 0 8px}
-input{width:100%;height:52px;padding:0 14px;border:1px solid #dce3ef;border-radius:12px;font:inherit;font-size:20px;letter-spacing:.25em}
-input:focus{outline:3px solid #d7eaff;border-color:var(--blue)}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 16px;border:0;border-radius:11px;background:var(--blue);color:#fff;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}
-button:hover,.btn:hover{background:#1d5fae}
-.full{width:100%;margin-top:14px;min-height:52px}
-.secondary{background:#eaf2fc;color:#245a91}
-.secondary:hover{background:#dcecff}
-.error{min-height:22px;color:#bf3838;font-size:14px;margin-top:9px}
-.hidden{display:none!important}
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:8px 0 20px}
-header p{margin:4px 0 0}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.metric{padding:18px}
-.metric span{display:block;color:var(--muted);font-size:13px}
-.metric strong{display:block;margin-top:7px;font-size:clamp(26px,4vw,36px);letter-spacing:-.03em}
-.metric small{display:block;margin-top:4px;color:#8a94a7}
-.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:12px}
-.panel{padding:20px;min-width:0}
-.chart{width:100%;height:auto;display:block;overflow:visible}
-.chart text{font:11px system-ui,Arial;fill:#8993a5}
-.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:8px}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#2878d0}
-.legend .dl i{background:#f0b64a}
-.devices{display:grid;gap:13px}
-.device-row{display:grid;grid-template-columns:90px 1fr 38px;gap:9px;align-items:center;font-size:13px}
-.track{height:9px;background:#edf1f7;border-radius:99px;overflow:hidden}
-.fill{height:100%;background:#2878d0;border-radius:99px}
-.device-row strong{text-align:right}
-.foot{margin-top:16px;color:#98a1b1;font-size:12px}
-.status{margin:12px 0;color:var(--muted);font-size:13px}
-@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
-@media(max-width:420px){body{padding:12px 10px 28px}.metric{padding:14px}.panel{padding:15px}.login{padding:23px}}
-</style>
-</head>
-<body>
-<section class="card login" id="login">
-  <h1>Админ-панель</h1>
-  <p>Введите код доступа, чтобы посмотреть статистику сайта.</p>
-  <form id="loginForm">
-    <label for="code">Код доступа</label>
-    <input id="code" type="password" inputmode="numeric" maxlength="20" autocomplete="current-password" required>
-    <button class="full" type="submit">Открыть статистику</button>
-    <div class="error" id="error" role="alert"></div>
-  </form>
-  <a class="btn secondary" href="../" style="margin-top:10px">← На главную</a>
-</section>
-
-<main id="dashboard" class="hidden">
-  <header>
-    <div><h1>Статистика сайта</h1><p>Развивашки на липучках · собственная аналитика</p></div>
-    <div class="actions">
-      <button class="secondary" id="refresh" type="button">Обновить</button>
-      <button class="secondary" id="logout" type="button">Выйти</button>
-    </div>
-  </header>
-  <div class="status" id="status">Загружаем статистику…</div>
-  <section class="stats">
-    <article class="card metric"><span>Всего посещений</span><strong id="totalVisits">—</strong><small>За всё время</small></article>
-    <article class="card metric"><span>Всего нажатий «Скачать PDF»</span><strong id="totalDownloads">—</strong><small>Событие download_pdf</small></article>
-    <article class="card metric"><span>Посещения сегодня</span><strong id="todayVisits">—</strong><small>С начала дня</small></article>
-    <article class="card metric"><span>Скачивания сегодня</span><strong id="todayDownloads">—</strong><small>Нажатия на кнопку</small></article>
-    <article class="card metric"><span>Посещения за 7 дней</span><strong id="weekVisits">—</strong><small>С начала недели</small></article>
-    <article class="card metric"><span>Скачивания за 7 дней</span><strong id="weekDownloads">—</strong><small>С начала недели</small></article>
-    <article class="card metric"><span>Посещения за месяц</span><strong id="monthVisits">—</strong><small>С начала месяца</small></article>
-    <article class="card metric"><span>Скачивания за месяц</span><strong id="monthDownloads">—</strong><small>С начала месяца</small></article>
-    <article class="card metric"><span>Уникальные сессии</span><strong id="uniqueVisitors">—</strong><small>По идентификатору вкладки</small></article>
-  </section>
-  <section class="grid">
-    <article class="card panel">
-      <h2>Посещения и скачивания за 30 дней</h2>
-      <svg id="trend" class="chart" viewBox="0 0 640 250" role="img" aria-label="График посещений и скачиваний за 30 дней"></svg>
-      <div class="legend"><span><i></i>Посещения</span><span class="dl"><i></i>Скачивания</span></div>
-    </article>
-    <article class="card panel">
-      <h2>Устройства посетителей</h2>
-      <div id="devices" class="devices"></div>
-    </article>
-  </section>
-  <p class="foot">Считаются открытия страницы и нажатия кнопки скачивания. Это не подтверждает, что PDF полностью сохранился на устройстве. IP-адреса и имена посетителей не собираются.</p>
-</main>
-
+:root{--ink:#243047;--muted:#65718a;--blue:#2878d0;--line:#e7ebf3;--green:#14845b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px;background:#f6f8ff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{width:min(1100px,100%);margin:0 auto}.card{padding:clamp(22px,5vw,36px);border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 12px 36px rgba(37,57,91,.07)}
+.login{width:min(100%,440px);margin:9vh auto 0}h1{margin:0 0 7px;font-size:clamp(26px,5vw,34px)}.sub{margin:0;color:var(--muted);line-height:1.5}
+label{display:block;margin:22px 0 8px;font-size:14px;font-weight:700}input{width:100%;height:54px;padding:0 15px;border:1px solid #dce3ef;border-radius:12px;font:inherit;font-size:20px;letter-spacing:.25em}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 16px;border:0;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;text-align:center;font:inherit;font-weight:750;cursor:pointer}
+.login button{width:100%;margin-top:14px;min-height:52px}.error{min-height:22px;margin-top:10px;color:#c0392b;font-size:14px}.back{display:inline-block;margin-top:18px;color:var(--muted);text-decoration:none;font-size:14px}
+.hidden{display:none!important}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:8px 0 20px}.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn.light{background:#eaf2fc;color:#245a91}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}
+.metric{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{display:block;margin-top:7px;font-size:clamp(25px,4vw,34px);line-height:1.1}.metric small{display:block;margin-top:7px;color:#8992a4}
+.panel{padding:20px;margin-top:14px;border:1px solid var(--line);border-radius:17px;background:#fff}.panel h2{margin:0 0 15px;font-size:19px}
+.chart{width:100%;height:230px;display:block}.chart text{fill:#738097;font-size:11px}.device-row{display:grid;grid-template-columns:90px 1fr 42px;gap:10px;align-items:center;margin:14px 0;font-size:14px}
+.bar{height:11px;border-radius:99px;background:#edf1f7;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:#2878d0}.status{margin-top:15px;color:var(--muted);font-size:13px}
+@media(max-width:720px){body{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:14px}.panel{padding:15px}}
+</style></head><body>
+<section class="card login" id="login"><h1>Админ-панель</h1><p class="sub">Введите пароль, чтобы посмотреть статистику «Развивашек».</p>
+<form id="loginForm"><label for="code">Пароль</label><input id="code" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password" required autofocus><button type="submit">Войти</button><div class="error" id="error" role="alert"></div></form>
+<a class="back" href="../">← На главную</a></section>
+<main id="dashboard" class="hidden"><header><div><h1>Статистика сайта</h1><p class="sub">Собственная аналитика · данные из вашей базы</p></div><div class="actions"><button class="btn light" id="refresh" type="button">Обновить</button><button class="btn" id="logout" type="button">Выйти</button></div></header>
+<div class="grid">
+<div class="metric"><span>Всего посещений</span><strong id="totalVisits">—</strong><small>За всё время</small></div>
+<div class="metric"><span>Всего скачиваний</span><strong id="totalDownloads">—</strong><small>Нажатия на PDF</small></div>
+<div class="metric"><span>Посещения сегодня</span><strong id="todayVisits">—</strong><small>С начала дня</small></div>
+<div class="metric"><span>Скачивания сегодня</span><strong id="todayDownloads">—</strong><small>С начала дня</small></div>
+<div class="metric"><span>Уникальные браузеры</span><strong id="uniqueVisitors">—</strong><small>Анонимный ID браузера</small></div>
+<div class="metric"><span>Посещения за 7 дней</span><strong id="weekVisits">—</strong><small>Текущая неделя</small></div>
+<div class="metric"><span>Скачивания за 7 дней</span><strong id="weekDownloads">—</strong><small>Текущая неделя</small></div>
+<div class="metric"><span>Скачивания за месяц</span><strong id="monthDownloads">—</strong><small>Текущий месяц</small></div></div>
+<section class="panel"><h2>Посещения и скачивания — последние 30 дней</h2><svg id="chart" class="chart" viewBox="0 0 700 230" role="img" aria-label="График посещений и скачиваний за 30 дней"></svg><p class="status">Синяя линия — посещения · зелёная линия — скачивания</p></section>
+<section class="panel"><h2>Устройства посетителей</h2><div id="devices"></div></section><p class="status" id="status">Загрузка…</p></main>
 <script>
-(function(){
-  const ENDPOINT = "https://dganjjfzypcqlygtmzch.supabase.co/functions/v1/site-analytics";
-  const API_KEY = "sb_publishable_-Ej8tcRNmPily4cd4ROWKw_KQ-aPfCf";
-  let adminCode = "";
-
-  const $ = id => document.getElementById(id);
-  const number = value => new Intl.NumberFormat("ru-RU").format(Number(value || 0));
-
-  async function callApi(body) {
-    const response = await fetch(ENDPOINT, {
-      method: "POST",
-      headers: {"Content-Type":"application/json","apikey":API_KEY},
-      body: JSON.stringify(body)
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok || data.error) throw new Error(data.error || "Ошибка сервера");
-    return data;
-  }
-
-  function drawChart(rows) {
-    const svg = $("trend");
-    const width=640, height=250, left=36, right=12, top=16, bottom=34;
-    const plotW=width-left-right, plotH=height-top-bottom;
-    const max=Math.max(1,...rows.map(r=>Math.max(Number(r.visits||0),Number(r.downloads||0))));
-    const x=i=>left+(rows.length<=1?plotW/2:i*plotW/(rows.length-1));
-    const y=v=>top+plotH-(Number(v||0)/max)*plotH;
-    const line=key=>rows.map((r,i)=>(i?"L":"M")+x(i).toFixed(1)+","+y(r[key]).toFixed(1)).join(" ");
-    let html="";
-    for(let n=0;n<=4;n++){
-      const yy=top+plotH*n/4;
-      html+=`<line x1="${left}" y1="${yy}" x2="${width-right}" y2="${yy}" stroke="#edf0f5"/><text x="4" y="${yy+4}">${Math.round(max*(4-n)/4)}</text>`;
-    }
-    html+=`<path d="${line("visits")}" fill="none" stroke="#2878d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-    html+=`<path d="${line("downloads")}" fill="none" stroke="#f0b64a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-    rows.forEach((r,i)=>{if(i%5===0||i===rows.length-1) html+=`<text x="${x(i)}" y="${height-8}" text-anchor="middle">${String(r.label||"")}</text>`;});
-    svg.innerHTML=html;
-  }
-
-  function drawDevices(devices) {
-    const labels={iphone:"iPhone",android:"Android",tablet:"Планшеты",desktop:"Компьютеры",other:"Другие"};
-    const entries=Object.entries(devices||{}).sort((a,b)=>b[1]-a[1]);
-    const max=Math.max(1,...entries.map(x=>Number(x[1])));
-    $("devices").innerHTML=entries.length?entries.map(([key,value])=>`
-      <div class="device-row">
-        <span>${labels[key]||key}</span>
-        <div class="track"><div class="fill" style="width:${Math.max(2,Number(value)/max*100)}%"></div></div>
-        <strong>${number(value)}</strong>
-      </div>`).join(""):'<p>Пока нет данных об устройствах.</p>';
-  }
-
-  async function loadStats() {
-    $("status").textContent="Обновляем статистику…";
-    try {
-      const result=await callApi({action:"stats",code:adminCode});
-      const s=result.stats||{};
-      ["total_visits","total_downloads","today_visits","today_downloads","week_visits","week_downloads","month_visits","month_downloads","unique_visitors"].forEach(key=>{
-        const target={total_visits:"totalVisits",total_downloads:"totalDownloads",today_visits:"todayVisits",today_downloads:"todayDownloads",week_visits:"weekVisits",week_downloads:"weekDownloads",month_visits:"monthVisits",month_downloads:"monthDownloads",unique_visitors:"uniqueVisitors"}[key];
-        $(target).textContent=number(s[key]);
-      });
-      drawChart(s.daily||[]);
-      drawDevices(s.devices||{});
-      $("status").textContent="Данные обновлены: "+new Date(s.updated_at||Date.now()).toLocaleString("ru-RU");
-    } catch(error) {
-      $("status").textContent=error.message;
-    }
-  }
-
-  $("loginForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-    adminCode=$("code").value.trim();
-    $("error").textContent="";
-    $("dashboard").classList.remove("hidden");
-    $("login").classList.add("hidden");
-    await loadStats();
-    if($("status").textContent.includes("Неверный пароль") || $("status").textContent.includes("не удалось получить статистику")) {
-      $("dashboard").classList.add("hidden");
-      $("login").classList.remove("hidden");
-      $("error").textContent="Неверный код доступа.";
-      $("code").value="";
-    }
-  });
-  $("refresh").addEventListener("click",loadStats);
-  $("logout").addEventListener("click",()=>{
-    adminCode="";
-    $("code").value="";
-    $("dashboard").classList.add("hidden");
-    $("login").classList.remove("hidden");
-  });
+(() => {
+ const API="https://dganjjfzypcqlygtmzch.supabase.co/functions/v1/site-analytics", KEY="sb_publishable_-Ej8tcRNmPily4cd4ROWKw_KQ-aPfCf";
+ const login=document.getElementById("login"),dash=document.getElementById("dashboard"),form=document.getElementById("loginForm"),code=document.getElementById("code"),error=document.getElementById("error"),status=document.getElementById("status");
+ let adminCode="";
+ const fmt=n=>Number(n||0).toLocaleString("ru-RU");
+ async function request(body){
+  const res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+KEY},body:JSON.stringify(body)});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok||!data.ok)throw new Error(data.error||"Ошибка сервера статистики");
+  return data;
+ }
+ function chart(rows){
+  const svg=document.getElementById("chart"),W=700,H=230,L=38,R=12,T=12,B=30,iw=W-L-R,ih=H-T-B;
+  const max=Math.max(1,...rows.map(d=>Math.max(+d.visits||0,+d.downloads||0)));
+  const x=i=>L+(rows.length<2?0:i*iw/(rows.length-1)),y=v=>T+ih-(+v||0)*ih/max;
+  let s="";
+  for(let i=0;i<4;i++){const yy=T+i*ih/3;s+='<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#edf1f7"/><text x="2" y="'+(yy+4)+'">'+Math.round(max*(1-i/3))+'</text>';}
+  ["visits","downloads"].forEach((k,j)=>{const d=rows.map((r,i)=>(i?"L":"M")+x(i).toFixed(1)+","+y(r[k]).toFixed(1)).join(" ");s+='<path d="'+d+'" fill="none" stroke="'+(j?"#14845b":"#2878d0")+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';});
+  rows.forEach((r,i)=>{if(i%5===0||i===rows.length-1)s+='<text x="'+x(i)+'" y="'+(H-7)+'" text-anchor="middle">'+(r.label||"")+'</text>';});
+  svg.innerHTML=s;
+ }
+ function render(s){
+  const ids={total_visits:"totalVisits",total_downloads:"totalDownloads",today_visits:"todayVisits",today_downloads:"todayDownloads",unique_visitors:"uniqueVisitors",week_visits:"weekVisits",week_downloads:"weekDownloads",month_downloads:"monthDownloads"};
+  Object.keys(ids).forEach(k=>document.getElementById(ids[k]).textContent=fmt(s[k]));
+  chart(Array.isArray(s.daily)?s.daily:[]);
+  const labels={iphone:"iPhone",android:"Android",tablet:"Планшеты",desktop:"Компьютеры",other:"Другие"},d=s.devices||{},total=Object.values(d).reduce((a,b)=>a+(+b||0),0);
+  document.getElementById("devices").innerHTML=Object.keys(labels).map(k=>{const n=+d[k]||0,p=total?Math.round(n*100/total):0;return '<div class="device-row"><span>'+labels[k]+'</span><div class="bar"><i style="width:'+p+'%"></i></div><b>'+fmt(n)+'</b></div>';}).join("");
+  status.textContent="Обновлено: "+new Date(s.updated_at||Date.now()).toLocaleString("ru-RU");
+ }
+ async function load(){status.textContent="Обновляем…";const r=await request({action:"stats",code:adminCode});render(r.stats);}
+ form.addEventListener("submit",async e=>{e.preventDefault();adminCode=code.value.trim();error.textContent="";try{const r=await request({action:"stats",code:adminCode});login.classList.add("hidden");dash.classList.remove("hidden");render(r.stats);}catch(e){error.textContent="Не удалось войти: "+e.message;code.value="";code.focus();}});
+ document.getElementById("refresh").addEventListener("click",()=>load().catch(e=>status.textContent=e.message));
+ document.getElementById("logout").addEventListener("click",()=>{adminCode="";dash.classList.add("hidden");login.classList.remove("hidden");code.value="";code.focus();});
 })();
-</script>
-</body>
-</html>
+</script></body></html>
