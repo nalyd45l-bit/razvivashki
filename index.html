@@ -8,8 +8,6 @@
 <meta property="og:description" content="Набор развивающих игр для занятий с детьми дома и в детском саду. PDF, 32 страницы, формат А4.">
 <meta name="theme-color" content="#f6f8ff">
 <title>Развивашки на липучках — скачать PDF</title>
-<script data-goatcounter="https://diman75.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
 <style>
 :root{--ink:#243047;--muted:#65718a;--blue:#2878d0;--blue2:#1d5fae;--line:#e7ebf3}
 *{box-sizing:border-box}
@@ -38,14 +36,76 @@ footer{margin-top:30px;color:#a0a8b7;font-size:12px}
 <p class="subtitle">Набор развивающих игр для занятий с детьми дома и в детском саду.</p>
 <div class="details"><span>PDF-файл</span><span>32 страницы</span><span>Формат А4</span></div>
 <a class="download" href="./document.pdf" download="Razvivashki-na-lipuchkakh.pdf"
-   data-goatcounter-click="download-pdf"
-   data-goatcounter-title="Скачивание PDF"
-   data-goatcounter-no-session="1">
+   data-analytics-download="true">
 <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 СКАЧАТЬ PDF
 </a>
 <p class="hint">На iPhone файл появится в приложении «Файлы» → «Загрузки». Если PDF откроется в браузере, нажмите «Поделиться» → «Сохранить в Файлы».</p>
 <footer>Развивашки на липучках</footer>
 </main>
+
+<script>
+(function () {
+  const API_URL = "https://dganjjfzypcqlygtmzch.supabase.co";
+  const API_KEY = "sb_publishable_-Ej8tcRNmPily4cd4ROWKw_KQ-aPfCf";
+  const SESSION_KEY = "razvivashki_analytics_session";
+
+  function makeId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return window.crypto.randomUUID();
+    }
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      const r = Math.random() * 16 | 0;
+      return (c === "x" ? r : (r & 3 | 8)).toString(16);
+    });
+  }
+
+  let sessionId = sessionStorage.getItem(SESSION_KEY);
+  if (!sessionId) {
+    sessionId = makeId();
+    sessionStorage.setItem(SESSION_KEY, sessionId);
+  }
+
+  function detectDevice() {
+    const ua = navigator.userAgent || "";
+    if (/iPad|Tablet/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "tablet";
+    if (/iPhone|iPod/i.test(ua)) return "iphone";
+    if (/Android/i.test(ua)) return "android";
+    if (/Windows|Macintosh|Mac OS X|Linux|X11/i.test(ua)) return "desktop";
+    return "other";
+  }
+
+  function track(eventType) {
+    const payload = {
+      event_type: eventType,
+      device: detectDevice(),
+      path: (location.pathname || "/").slice(0, 200),
+      session_id: sessionId
+    };
+
+    fetch(API_URL + "/rest/v1/site_analytics_events", {
+      method: "POST",
+      headers: {
+        "apikey": API_KEY,
+        "Authorization": "Bearer " + API_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(function () {});
+  }
+
+  track("page_view");
+
+  const downloadButton = document.querySelector("[data-analytics-download]");
+  if (downloadButton) {
+    downloadButton.addEventListener("click", function () {
+      track("download_pdf");
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
