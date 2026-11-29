@@ -84,5 +84,23 @@ footer{margin-top:30px;color:#a0a8b7;font-size:12px}
 })();
 </script>
 
+
+<script>
+(() => {
+ const API="https://dganjjfzypcqlygtmzch.supabase.co/functions/v1/site-analytics", KEY="sb_publishable_-Ej8tcRNmPily4cd4ROWKw_KQ-aPfCf";
+ let sid=localStorage.getItem("razvivashki_analytics_id");
+ if(!sid){sid=crypto.randomUUID();localStorage.setItem("razvivashki_analytics_id",sid);}
+ async function track(event_type){
+  try{await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+KEY},body:JSON.stringify({action:"track",event_type,session_id:sid,path:location.pathname}),keepalive:true});}catch(_){}
+ }
+ track("page_view");
+ const link=document.querySelector(".download");
+ if(link)link.addEventListener("click",async e=>{
+  e.preventDefault();const href=link.href;link.textContent="ГОТОВИМ ФАЙЛ…";
+  await Promise.race([track("download_pdf"),new Promise(r=>setTimeout(r,900))]);
+  location.href=href;
+ });
+})();
+</script>
 </body>
 </html>
