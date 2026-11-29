@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8ff">
+<title>Статистика — Развивашки</title>
+<style>
+:root{color-scheme:light;--ink:#243047;--muted:#65718a;--blue:#2878d0;--line:#e7ebf3}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px 40px;background:#f6f8ff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{width:min(1100px,100%);margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h1{margin:0;font-size:clamp(25px,5vw,36px)}
+p{color:var(--muted);line-height:1.55}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 17px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700}
+.note{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;margin:16px 0}
+.frame-wrap{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 12px 36px rgba(37,57,91,.07)}
+iframe{display:block;width:100%;height:78vh;min-height:560px;border:0;background:#fff}
+small{color:#7b879a}
+@media(max-width:600px){body{padding:18px 10px 28px}iframe{height:75vh;min-height:520px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Статистика сайта</h1>
+    <p>Развивашки на липучках · GoatCounter</p>
+  </div>
+  <a class="button" href="https://diman75.goatcounter.com/?hideui=1" target="_blank" rel="noopener">Открыть статистику отдельно</a>
+</header>
+<div class="note">
+  <strong>Что смотреть:</strong> событие <b>download-pdf</b> — нажатия на кнопку скачивания PDF. Раздел Systems показывает типы устройств и операционные системы.
+  <br><small>Это открытая страница без пароля. Любой, кто узнает её адрес, сможет посмотреть статистику.</small>
+</div>
+<div class="frame-wrap">
+  <iframe src="https://diman75.goatcounter.com/?hideui=1" title="Панель статистики GoatCounter" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<p><small>Если статистика внутри страницы не отображается, откройте её кнопкой выше. В настройках GoatCounter публичный просмотр должен быть разрешён.</small></p>
+</main>
+</body>
+</html>
