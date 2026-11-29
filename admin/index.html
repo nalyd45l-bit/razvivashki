@@ -60,6 +60,10 @@ iframe{display:block;width:100%;height:78vh;min-height:560px;border:0;background
   </div>
   <div class="note">
     Событие <b>download-pdf</b> показывает нажатия на кнопку скачивания PDF. В GoatCounter также доступны просмотры страниц и статистика по системам и устройствам.
+    Если встроенная статистика не отображается, откройте её отдельной кнопкой ниже.
+  </div>
+  <div class="actions" style="margin:14px 0">
+    <a class="action" href="https://diman75.goatcounter.com/" target="_blank" rel="noopener">Открыть статистику GoatCounter</a>
   </div>
   <div class="frame">
     <iframe id="stats" title="Статистика GoatCounter" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -79,11 +83,9 @@ iframe{display:block;width:100%;height:78vh;min-height:560px;border:0;background
     dashboard.classList.remove("hidden");
     if (!frame.src) frame.src = "https://diman75.goatcounter.com/";
   }
-  if (sessionStorage.getItem("razvivashki_admin_session") === "1") unlock();
   form.addEventListener("submit", function(event){
     event.preventDefault();
-    if (password.value === ACCESS_CODE) {
-      sessionStorage.setItem("razvivashki_admin_session", "1");
+    if (password.value.trim() === ACCESS_CODE) {
       error.textContent = "";
       unlock();
     } else {
@@ -93,7 +95,6 @@ iframe{display:block;width:100%;height:78vh;min-height:560px;border:0;background
     }
   });
   document.getElementById("logout").addEventListener("click", function(){
-    sessionStorage.removeItem("razvivashki_admin_session");
     frame.src = "about:blank";
     dashboard.classList.add("hidden");
     login.classList.remove("hidden");
