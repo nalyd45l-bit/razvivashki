@@ -82,6 +82,7 @@ header p{margin:4px 0 0}
     <article class="card metric"><span>Посещения за 7 дней</span><strong id="weekVisits">—</strong><small>С начала недели</small></article>
     <article class="card metric"><span>Скачивания за 7 дней</span><strong id="weekDownloads">—</strong><small>С начала недели</small></article>
     <article class="card metric"><span>Посещения за месяц</span><strong id="monthVisits">—</strong><small>С начала месяца</small></article>
+    <article class="card metric"><span>Скачивания за месяц</span><strong id="monthDownloads">—</strong><small>С начала месяца</small></article>
     <article class="card metric"><span>Уникальные сессии</span><strong id="uniqueVisitors">—</strong><small>По идентификатору вкладки</small></article>
   </section>
   <section class="grid">
@@ -154,8 +155,8 @@ header p{margin:4px 0 0}
     try {
       const result=await callApi({action:"stats",code:adminCode});
       const s=result.stats||{};
-      ["total_visits","total_downloads","today_visits","today_downloads","week_visits","week_downloads","month_visits","unique_visitors"].forEach(key=>{
-        const target={total_visits:"totalVisits",total_downloads:"totalDownloads",today_visits:"todayVisits",today_downloads:"todayDownloads",week_visits:"weekVisits",week_downloads:"weekDownloads",month_visits:"monthVisits",unique_visitors:"uniqueVisitors"}[key];
+      ["total_visits","total_downloads","today_visits","today_downloads","week_visits","week_downloads","month_visits","month_downloads","unique_visitors"].forEach(key=>{
+        const target={total_visits:"totalVisits",total_downloads:"totalDownloads",today_visits:"todayVisits",today_downloads:"todayDownloads",week_visits:"weekVisits",week_downloads:"weekDownloads",month_visits:"monthVisits",month_downloads:"monthDownloads",unique_visitors:"uniqueVisitors"}[key];
         $(target).textContent=number(s[key]);
       });
       drawChart(s.daily||[]);
@@ -173,7 +174,7 @@ header p{margin:4px 0 0}
     $("dashboard").classList.remove("hidden");
     $("login").classList.add("hidden");
     await loadStats();
-    if($("status").textContent.startsWith("Неверный пароль")) {
+    if($("status").textContent.includes("Неверный пароль") || $("status").textContent.includes("не удалось получить статистику")) {
       $("dashboard").classList.add("hidden");
       $("login").classList.remove("hidden");
       $("error").textContent="Неверный код доступа.";
